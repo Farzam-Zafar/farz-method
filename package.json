@@ -1,0 +1,22 @@
+{
+  "name": "farz-method",
+  "version": "1.0.0",
+  "description": "FARZ — Facts, Architecture, Requirements, Zero-assumptions. Nine specialists turn an idea into requirements, a PRD, architecture, and test scenarios.",
+  "bin": {
+    "farz-method": "bin/install.js"
+  },
+  "files": [
+    "bin/",
+    "FARZ-method.md"
+  ],
+  "keywords": [
+    "claude-code",
+    "planning",
+    "prd",
+    "requirements",
+    "ai-agents"
+  ],
+  "author": "Farzam Zafar",
+  "repository": "github:Farzam-Zafar/farz-method",
+  "license": "MIT"
+}
