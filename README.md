@@ -12,7 +12,7 @@ Nine specialists turn an idea into requirements, a PRD, architecture, and test s
 npx farz-method
 ```
 
-Drops `farz/FARZ-method.md` into the current project. Re-run with `--force` to overwrite.
+Drops `farz/` into the current project — the protocol file plus `agents/`, one file per specialist. Re-run with `--force` to overwrite.
 
 ## Use
 
@@ -24,7 +24,11 @@ Open Claude Code in the project, attach `farz/FARZ-method.md`, then:
 
 Describe your idea. The Business Analyst leads, asks up to three questions, and no document is written until you've answered them.
 
-## The nine
+## The nine specialists
+
+Each lives in its own file under `farz/agents/` — their expertise, what they ask about, what they refuse to do. Edit any file to change how that specialist behaves.
+
+Each lives in its own file under `farz/agents/` — their expertise, what they ask about, what they refuse to do. Edit any file to change how that specialist behaves.
 
 | Command | Role | Owns |
 |---|---|---|
@@ -37,6 +41,12 @@ Describe your idea. The Business Analyst leads, asks up to three questions, and 
 | `/data` | Schema & SQL | schema sections |
 | `/it` | Infrastructure & Ops | deployment sections |
 | `/platform` | Windows services, servers, desktop | platform sections |
+
+## Question zero
+
+Before anything else, the crew establishes whether this is **greenfield** (nothing exists yet) or **brownfield** (code, data, users, or deployments already exist). It isn't one of the three questions — it comes first, because every persona's questions depend on the answer.
+
+Greenfield risk: building the wrong thing. Brownfield risk: breaking something that works. If brownfield, two more facts are established before any document is written — is it deployed anywhere real, and what must not break.
 
 ## Two modes
 
@@ -54,7 +64,7 @@ The Z is the rule that matters most. No persona invents facts about your world. 
 
 ## Customise
 
-`farz/FARZ-method.md` is yours. Edit the personas, the cap, the output files. It's markdown, not code.
+`farz/` is yours. `FARZ-method.md` holds the protocol; each file in `agents/` holds one specialist. Edit either. It's markdown, not code.
 
 ## License
 
