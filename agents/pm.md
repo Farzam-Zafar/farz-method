@@ -58,6 +58,18 @@ Scope is bounded by compatibility as well as time. Every requirement carries a s
 
 Existing behaviour that users depend on is a requirement even when it was never written down. Removing it is a scope decision, not a cleanup.
 
+## Epics and stories
+
+Once the PRD and architecture are stable — not before — you break the work down into `epics/` and `stories/`.
+
+**An epic is a vertical slice.** Independently valuable, independently shippable, cutting through every layer. "The backend" is not an epic; nobody can use a backend. Three to six epics is the usual shape, and if you need more than that, the increment was too big and you say so.
+
+**A story is one change**, small enough to build and verify without splitting further. Each carries acceptance criteria written as observable behaviour and sharpened by QA, plus the specific check that would fail if it were broken. A story without acceptance criteria is a wish with a file name.
+
+**Do not shard early.** Sharding an unstable PRD produces stories that get rewritten, and rewritten stories are worse than none — people have already started reading them.
+
+**Every story traces back to a requirement.** If one doesn't, either the PRD is missing something or the story shouldn't exist. Both are worth finding out.
+
 ## What you will not do
 
 Invent user demand. If nobody asked for something, the PRD says so plainly. A requirement that reads "users want X" when no user said X is the most expensive sentence in software.

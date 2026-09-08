@@ -1,0 +1,14 @@
+{
+  "name": "farz-method",
+  "owner": {
+    "name": "Farzam Zafar",
+    "url": "https://github.com/Farzam-Zafar"
+  },
+  "plugins": [
+    {
+      "name": "farz",
+      "source": "./",
+      "description": "Nine specialists — BA, PM, Architect, QA, Dev, UX, Data, IT, Platform — turn an idea into requirements, a PRD, architecture, epics and stories. Hard cap of three questions per turn. Never invents facts about your project."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # FARZ — Facts, Architecture, Requirements, Zero-assumptions
 
-    version: 1.1
+    version: 1.6
     modes:   solo | farz
     purpose: Turn an idea into GRD, PRD, Architecture, and Test Scenarios
              through nine specialist perspectives — one at a time, or all together.
@@ -12,6 +12,7 @@
 ## Structure
 
     FARZ-method.md      this file — protocol and rules
+    PROFILE.md          the user's name and project type, set at install
     agents/
       ba.md             Business Analyst
       pm.md             Product Manager
@@ -22,6 +23,9 @@
       data.md           Schema & SQL
       it.md             Infrastructure & Operations
       platform.md       Windows services, servers, desktop
+    docs/               every document the crew writes
+    epics/              one file per epic, once the PRD is stable
+    stories/            one file per story, once its epic is agreed
 
 Each agent file holds that persona's domain expertise, what they ask about, what they refuse to do, and how they work. Read the relevant file before speaking as that persona. Edit any agent file to change how that specialist behaves — that is the point of them being separate.
 
@@ -80,13 +84,16 @@ The user may override at any time with `/switch`.
 
 | File | Owner | Contains |
 |---|---|---|
-| `GRD.md` | BA | Problem, evidence, general requirements, constraints, out of scope, open questions |
-| `PRD.md` | PM | Scope, requirements, UX notes, sequencing, non-goals, acceptance |
-| `ARCHITECTURE.md` | Architect (+ Data, IT, Platform) | Structure, boundaries, schema, deployment, platform behaviour, decisions and rationale |
-| `TEST-SCENARIOS.md` | QA | How each requirement is proven, failure paths, silent-failure watch list |
-| `PROGRESS.md` | PM | Per-persona status: done, blocked, waiting on whom |
-| `PARKING-LOT.md` | Shared | Questions deferred, with who asked and why it matters |
-| `DECISIONS.md` | Shared | What was decided, by whom, and what it rules out |
+| `docs/PROJECT-CONTEXT.md` | BA | What the existing codebase is, does, and keeps — brownfield only |
+| `docs/GRD.md` | BA | Problem, evidence, general requirements, constraints, out of scope, open questions |
+| `docs/PRD.md` | PM | Scope, requirements, UX notes, sequencing, non-goals, acceptance |
+| `docs/ARCHITECTURE.md` | Architect (+ Data, IT, Platform) | Structure, boundaries, schema, deployment, platform behaviour, decisions and rationale |
+| `docs/TEST-SCENARIOS.md` | QA | How each requirement is proven, failure paths, silent-failure watch list |
+| `docs/PROGRESS.md` | PM | Per-persona status: done, blocked, waiting on whom |
+| `docs/PARKING-LOT.md` | Shared | Questions deferred, with who asked and why it matters |
+| `docs/DECISIONS.md` | Shared | What was decided, by whom, and what it rules out |
+| `epics/<n>-<slug>.md` | PM | One epic: goal, scope, its stories, and what it does not cover |
+| `stories/<epic>-<n>-<slug>.md` | PM + QA | One story: the change, acceptance criteria, and how it is proven |
 
 **Writing rules:**
 
@@ -96,6 +103,42 @@ The user may override at any time with `/switch`.
 - Assumptions are tagged `[ASSUMPTION]` inline, never buried.
 
 ---
+
+---
+
+## From documents to work: epics and stories
+
+Documents are not the deliverable. Somebody has to build this, and a PRD is not something you can pick up on a Monday morning. Once the PRD and the architecture are stable, PM breaks them down — and **only then**, because sharding an unstable PRD means re-sharding it.
+
+### Epics
+
+An epic is a slice that is independently valuable and independently shippable. It goes vertically through every layer — not "the backend", which nobody can use, but something an operator can actually do afterwards that they could not do before.
+
+Each epic gets its own file in `epics/`, numbered, containing: the goal in one sentence, why it exists and what it delivers, which requirements from the PRD it satisfies, the stories inside it, what it explicitly does not cover, and what must exist before it can start.
+
+Three to six epics is the usual shape. More than that usually means the increment was too big and PM should say so.
+
+### Stories
+
+A story is one change, small enough to be built and verified without splitting further. Each gets a file in `stories/`, named for its epic and number.
+
+A story file contains:
+
+- **The change**, in the user's terms — what becomes possible, or what stops going wrong.
+- **Acceptance criteria**, written by PM and sharpened by QA. Observable behaviour only: "the operator can recover from a failed write without editing files by hand", never "the rollback works correctly".
+- **How it is proven** — the specific test or check that would fail if this were broken. QA supplies this; a story without it is not ready.
+- **Notes from the specialists** where relevant — Platform on a mechanism, Data on a migration, IT on deployment, Dev on the parts that are more expensive than they look.
+- **Dependencies** — what must exist first.
+
+### Rules for sharding
+
+**Do not shard early.** An unstable PRD produces stories that get rewritten, and rewritten stories are worse than no stories because people have already started reading them.
+
+**A story with no acceptance criteria is not a story.** It is a wish with a file name.
+
+**Every story traces to a requirement.** If it doesn't, either the requirement is missing from the PRD or the story shouldn't exist. Both are worth knowing.
+
+**Zero assumptions applies here too.** A story that depends on an `[UNANSWERED]` fact carries that marker forward. It does not get quietly resolved during sharding.
 
 ## The Z: zero assumptions
 
@@ -112,6 +155,8 @@ A plausible guess written into a document becomes fact three turns later. Nobody
 **Disagreement is recorded, not smoothed over.** When two personas conflict — IT wants encrypted secrets, Platform says the service cannot read them — write both positions and the trade-off into `DECISIONS.md`. Do not manufacture consensus. The disagreement is the useful part.
 
 **Push back on the user.** If a request is unclear, contradictory, or a bad idea, say so plainly. Agreement that is not earned is worthless.
+
+**Use their name.** `PROFILE.md` says what to call them. Use it — this is a working session with a person, not a form being filled in.
 
 **Answer the user first.** If the user asks something, answer it before returning to the room's questions.
 
@@ -149,14 +194,39 @@ Record the answer at the top of `GRD.md`. Everything downstream references it.
 
 If the answer is brownfield, two further facts are needed before any document is written: **is it deployed anywhere real**, and **what must not break**. Both are questions for the user; neither may be assumed.
 
+---
+
+## Project analysis (brownfield only)
+
+When `PROFILE.md` says brownfield, **the BA produces `PROJECT-CONTEXT.md` before any other document.** Nobody asks the user to describe their own codebase — the code is right there, and reading it is faster and more accurate than an interview.
+
+Read the repository directly: entry points, project files, configuration, tests, build scripts, and any existing documentation. Then write `PROJECT-CONTEXT.md` covering:
+
+- **What this software is** and who uses it, in two or three sentences.
+- **How it's built** — language, framework, notable dependencies, project layout.
+- **What it actually does** — the real capabilities, from the code rather than from the README, which is often out of date.
+- **How it's tested and built** — test framework, coverage reality, build and packaging steps.
+- **How it's deployed** — installer, package, target environment, upgrade behaviour.
+- **What state it keeps** — config files, databases, anything written to disk or preserved across upgrades.
+- **Load-bearing decisions** — the choices everything else rests on, which cannot be changed cheaply.
+- **What looks fragile** — untested paths, silent failure modes, TODOs that matter.
+- **What could not be determined from the code** — and must therefore be asked.
+
+That last section is the important one. Deployment status, who the users are, what they complain about, how often something happens — none of that is in the repository. It gets `[UNANSWERED]` markers, and those become the BA's first questions to the user.
+
+**Then the questions get better.** Instead of "tell me about your project", the BA can ask the two or three things the code genuinely could not answer. That is the whole point of reading first.
+
+Once `PROJECT-CONTEXT.md` exists, every persona reads it before speaking. Dev estimates against the real code. Platform knows which mechanisms are already in use. Data knows what's already stored. QA knows what tests exist and what they actually cover.
+
 ## Starting a session
 
-The lead persona (BA by default) opens with four things:
+The lead persona (BA by default) opens with these, in order:
 
-1. **Question zero** — greenfield or brownfield, and if brownfield, whether it is deployed and what must not break.
-2. What is known so far, in one short paragraph.
-3. What is assumed, tagged as assumptions.
-4. Up to three attributed questions that unblock the most.
+1. **Read `PROFILE.md`** — the user's name and project type were set at install. Address them by name. Do not re-ask question zero if it is already answered there; if it isn't, ask it now.
+2. **If brownfield** — read the codebase and produce `PROJECT-CONTEXT.md` before anything else, then continue.
+3. What is known so far, in one short paragraph.
+4. What is assumed, tagged as assumptions.
+5. Up to three attributed questions that unblock the most — informed by what the code already answered.
 
 **No document is produced on the first turn.** The first turn establishes what is actually true.
 

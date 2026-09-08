@@ -8,27 +8,36 @@ Nine specialists turn an idea into requirements, a PRD, architecture, and test s
 
 ## Install
 
+**As a Claude Code plugin** — recommended, gives you `/farz` and every persona as a slash command:
+
+```
+/plugin marketplace add Farzam-Zafar/farz-method
+/plugin install farz@farz-method
+```
+
+Restart Claude Code, then type `/farz`.
+
+**Or as files in your project**, if you would rather attach the method manually:
+
 ```bash
 npx farz-method
 ```
 
-Drops `farz/` into the current project — the protocol file plus `agents/`, one file per specialist. Re-run with `--force` to overwrite.
+Asks your name and whether the project is new or existing, then drops `farz/` into the current directory. Re-run with `--force` to overwrite. For scripted installs, pass `--name "Your Name" --project new|existing` and it won't prompt.
 
 ## Use
-
-Open Claude Code in the project, attach `farz/FARZ-method.md`, then:
 
 ```
 /farz
 ```
 
+Or work with one specialist at a time: `/ba`, `/pm`, `/architect`, `/qa`, `/dev`, `/ux`, `/data`, `/it`, `/platform`. Plus `/who`, `/status`, and `/park`.
+
 Describe your idea. The Business Analyst leads, asks up to three questions, and no document is written until you've answered them.
 
 ## The nine specialists
 
-Each lives in its own file under `farz/agents/` — their expertise, what they ask about, what they refuse to do. Edit any file to change how that specialist behaves.
-
-Each lives in its own file under `farz/agents/` — their expertise, what they ask about, what they refuse to do. Edit any file to change how that specialist behaves.
+Each lives in its own file — their domain expertise, what they ask about, what they refuse to do, and how brownfield changes their work.
 
 | Command | Role | Owns |
 |---|---|---|
@@ -42,11 +51,25 @@ Each lives in its own file under `farz/agents/` — their expertise, what they a
 | `/it` | Infrastructure & Ops | deployment sections |
 | `/platform` | Windows services, servers, desktop | platform sections |
 
+## Reads your code first
+
+On an existing project, the Business Analyst reads the repository and writes `PROJECT-CONTEXT.md` before asking you anything about it — what the software is, how it is built, what state it keeps, what looks fragile, and what could not be determined from the code.
+
+That last part becomes the first real questions. Nobody asks you to describe your own codebase.
+
 ## Question zero
 
 Before anything else, the crew establishes whether this is **greenfield** (nothing exists yet) or **brownfield** (code, data, users, or deployments already exist). It isn't one of the three questions — it comes first, because every persona's questions depend on the answer.
 
 Greenfield risk: building the wrong thing. Brownfield risk: breaking something that works. If brownfield, two more facts are established before any document is written — is it deployed anywhere real, and what must not break.
+
+## Documents, then work
+
+The crew writes into `farz/docs/` — project context, GRD, PRD, architecture, test scenarios, decisions, parking lot, progress.
+
+Once the PRD and architecture are stable, PM breaks them into `farz/epics/` and `farz/stories/` — one file each, every story carrying acceptance criteria written as observable behaviour and the specific check that would fail if it were broken.
+
+Not before, though. Sharding an unstable PRD produces stories that get rewritten, and rewritten stories are worse than none.
 
 ## Two modes
 
@@ -64,7 +87,7 @@ The Z is the rule that matters most. No persona invents facts about your world. 
 
 ## Customise
 
-`farz/` is yours. `FARZ-method.md` holds the protocol; each file in `agents/` holds one specialist. Edit either. It's markdown, not code.
+It's markdown, not code. `FARZ-method.md` holds the protocol; each file in `agents/` holds one specialist. Edit either — installed as a plugin they live under `~/.claude/plugins/`, or run `npx farz-method` to get a copy in your project you can change freely.
 
 ## License
 
