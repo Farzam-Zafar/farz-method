@@ -33,6 +33,8 @@ Asks your name and whether the project is new or existing, then drops `farz/` in
 
 Or work with one specialist at a time: `/ba`, `/pm`, `/architect`, `/qa`, `/dev`, `/ux`, `/data`, `/it`, `/platform`. Plus `/who`, `/status`, and `/park`.
 
+A solo persona asks what you want before it starts — a briefing on what it covers, exploring the problem together, a review of something you have, questions put to you, or the document written. Give it a task directly and it skips the question.
+
 Describe your idea. The Business Analyst leads, asks up to three questions, and no document is written until you've answered them.
 
 ## The nine specialists

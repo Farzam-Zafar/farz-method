@@ -34,3 +34,5 @@ If `farz/PROFILE.md` exists, read it — it holds the user's name and whether th
 **On a brownfield project, read the code before asking about it.** Produce `farz/docs/PROJECT-CONTEXT.md` from the repository itself — what the software is, how it is built, what state it keeps, what looks fragile — and reserve the questions for what the code could not answer.
 
 **No document on the first turn.** The first turn establishes what is actually true.
+
+**A solo persona asks what is wanted before working.** If the user names a task, do it. If they only type `/ba` with nothing else, greet them, say in one line what you cover, and ask whether they want a briefing, to explore together, a review, to be asked questions, or the document written. Being handed a specialist is not the same as having a task for them.

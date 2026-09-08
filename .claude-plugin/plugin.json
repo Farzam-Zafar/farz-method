@@ -1,6 +1,6 @@
 {
   "name": "farz",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "FARZ — Facts, Architecture, Requirements, Zero-assumptions. Nine specialists turn an idea into requirements, a PRD, architecture, epics and stories. Reads your codebase before asking you about it.",
   "author": {
     "name": "Farzam Zafar",
