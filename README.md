@@ -15,7 +15,9 @@ Nine specialists turn an idea into requirements, a PRD, architecture, and test s
 /plugin install farz@farz-method
 ```
 
-Restart Claude Code, then type `/farz`.
+Restart Claude Code, then type `/farz`. On first run it asks your name and where to put `farz/`, then copies the method, the nine personas and the ten templates into your project — so you can read and edit them, rather than leaving them buried in the plugin folder.
+
+Two commands, nothing else to install.
 
 **Or as files in your project**, if you would rather attach the method manually:
 

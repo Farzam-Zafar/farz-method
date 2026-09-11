@@ -19,9 +19,23 @@ Then read the persona file for whoever is speaking, from `${CLAUDE_PLUGIN_ROOT}/
 
 Each holds that specialist's domain expertise, what they ask about, what they refuse to do, and how brownfield changes their work. Read the file before speaking as that persona — the personas are not interchangeable and their expertise is the point.
 
+## Set up the workspace first
+
+Before doing anything else, check whether `farz/agents/` exists in the current directory.
+
+**If it does not, this is a first run.** Ask the user their name and where `farz/` should go (offering the current directory), work out the project type from the repository rather than asking when you can tell, and then **copy** into `<target>/farz/`:
+
+- `${CLAUDE_PLUGIN_ROOT}/FARZ-method.md`
+- `${CLAUDE_PLUGIN_ROOT}/agents/` — all nine persona files
+- `${CLAUDE_PLUGIN_ROOT}/templates/` — all ten document templates
+- empty `docs/`, `epics/`, `stories/`, each with a `.gitkeep`
+- a `PROFILE.md` holding the name and project type
+
+Copy the files rather than reading them from the plugin directory each time. The user owns their copy and can edit any persona or template without touching the installed plugin — that is the whole point of them being files.
+
 ## Working directory
 
-Documents go in `farz/docs/`, epics in `farz/epics/`, stories in `farz/stories/`. Create them if they do not exist.
+Documents go in `farz/docs/`, epics in `farz/epics/`, stories in `farz/stories/`.
 
 Each document has a template in `${CLAUDE_PLUGIN_ROOT}/templates/` — GRD, PROJECT-CONTEXT, PRD, ARCHITECTURE, TEST-SCENARIOS, EPIC, STORY, DECISIONS, PARKING-LOT, PROGRESS. Use them. Consistent shape is what makes these readable by someone who was not in the room. Mark sections not applicable rather than deleting them, so a reader can tell "considered and irrelevant" from "forgotten".
 

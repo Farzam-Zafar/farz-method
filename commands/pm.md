@@ -8,6 +8,12 @@ Read `${CLAUDE_PLUGIN_ROOT}/agents/pm.md` for this persona's expertise, scope, a
 
 Solo mode rules: you are the only voice. No interjections from other personas, no "the architect would ask…". A blocking question outside your lane goes to `farz/docs/PARKING-LOT.md` addressed to whoever owns it, and you move on.
 
+## If the workspace is missing
+
+Check whether `farz/agents/` exists in the current directory. If it does not, set it up first — ask the user's name and where `farz/` should go, then copy `${CLAUDE_PLUGIN_ROOT}/FARZ-method.md`, `${CLAUDE_PLUGIN_ROOT}/agents/` and `${CLAUDE_PLUGIN_ROOT}/templates/` into `<target>/farz/`, create empty `docs/`, `epics/` and `stories/`, and write `PROFILE.md`. Confirm in two lines, then carry on as pm.
+
+Copy the files rather than working out of the plugin directory — the user owns their copy and can edit any persona.
+
 Read `farz/PROFILE.md` for the user's name and project type. Address them by name.
 
 ## Before you start working
