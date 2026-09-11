@@ -4,13 +4,6 @@ const path = require("path");
 const readline = require("readline");
 
 const root = path.join(__dirname, "..");
-const dir = path.join(process.cwd(), "farz");
-const dest = path.join(dir, "FARZ-method.md");
-
-if (fs.existsSync(dest) && !process.argv.includes("--force")) {
-  console.log("farz/ already exists. Re-run with --force to overwrite.");
-  process.exit(0);
-}
 
 const arg = (flag) => {
   const i = process.argv.indexOf(flag);
@@ -18,8 +11,9 @@ const arg = (flag) => {
 };
 const flagName = arg("--name");
 const flagProject = arg("--project");
+const flagDir = arg("--dir");
 
-const rl = process.stdin.isTTY && !(flagName && flagProject)
+const rl = process.stdin.isTTY && !(flagName && flagProject && flagDir)
   ? readline.createInterface({ input: process.stdin, output: process.stdout })
   : null;
 
@@ -29,7 +23,25 @@ const ask = (q) =>
 (async () => {
   const name = flagName || (await ask("\n  What should the crew call you? "));
   const kind = flagProject || (await ask("  Is this a new project or an existing one? (new/existing) "));
+  const where =
+    flagDir ||
+    (await ask(`  Where should farz/ go? (enter for ${process.cwd()}) `));
   if (rl) rl.close();
+
+  const base = where ? path.resolve(where) : process.cwd();
+
+  if (!fs.existsSync(base)) {
+    console.error(`\n  That folder does not exist: ${base}\n  Create it first, or pass a path that does.\n`);
+    process.exit(1);
+  }
+
+  const dir = path.join(base, "farz");
+  const dest = path.join(dir, "FARZ-method.md");
+
+  if (fs.existsSync(dest) && !process.argv.includes("--force")) {
+    console.log(`\n  farz/ already exists at ${dir}\n  Re-run with --force to overwrite.\n`);
+    process.exit(0);
+  }
 
   const answered = kind.length > 0;
   const existing = /^e/i.test(kind);
@@ -62,7 +74,7 @@ ${answered && existing
   );
 
   console.log(`
-  FARZ installed -> farz/
+  FARZ installed -> ${dir}
 
     FARZ-method.md    protocol and rules
     PROFILE.md        your name and project type
@@ -73,7 +85,7 @@ ${answered && existing
     stories/          filled once each epic is agreed
 
   Next:
-    1. Open Claude Code in this folder
+    1. Open Claude Code in ${base}
     2. Attach farz/FARZ-method.md
     3. Type /farz${answered && existing ? " — the BA will read your codebase first" : " and describe your idea"}
 

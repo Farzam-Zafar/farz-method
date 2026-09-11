@@ -23,7 +23,15 @@ Restart Claude Code, then type `/farz`.
 npx farz-method
 ```
 
-Asks your name and whether the project is new or existing, then drops `farz/` into the current directory. Re-run with `--force` to overwrite. For scripted installs, pass `--name "Your Name" --project new|existing` and it won't prompt.
+Asks three things — your name, whether the project is new or existing, and where to put `farz/` (enter accepts the current directory). Re-run with `--force` to overwrite.
+
+For scripted installs, pass all three and it won't prompt:
+
+```bash
+npx farz-method --name "Your Name" --project existing --dir ./my-project
+```
+
+Note that the **plugin** always installs to `~/.claude/plugins/` — that is how Claude Code works, and it is not a problem: the plugin is global, but the documents it writes land in whichever project you run `/farz` from.
 
 ## Use
 
