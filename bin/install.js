@@ -42,6 +42,7 @@ const ask = (q) =>
   }
   fs.copyFileSync(path.join(root, "FARZ-method.md"), dest);
   fs.cpSync(path.join(root, "agents"), path.join(dir, "agents"), { recursive: true });
+  fs.cpSync(path.join(root, "templates"), path.join(dir, "templates"), { recursive: true });
 
   fs.writeFileSync(
     path.join(dir, "PROFILE.md"),
@@ -66,6 +67,7 @@ ${answered && existing
     FARZ-method.md    protocol and rules
     PROFILE.md        your name and project type
     agents/           nine specialists, one file each
+    templates/        the shape of each document
     docs/             where the documents get written
     epics/            filled once the PRD is stable
     stories/          filled once each epic is agreed

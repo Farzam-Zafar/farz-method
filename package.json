@@ -1,6 +1,6 @@
 {
   "name": "farz-method",
-  "version": "1.8.0",
+  "version": "2.3.0",
   "description": "FARZ — Facts, Architecture, Requirements, Zero-assumptions. Nine specialists turn an idea into requirements, a PRD, architecture, epics and stories.",
   "bin": {
     "farz-method": "bin/install.js"
@@ -8,6 +8,7 @@
   "files": [
     "bin/",
     "agents/",
+    "templates/",
     "commands/",
     "skills/",
     ".claude-plugin/",
