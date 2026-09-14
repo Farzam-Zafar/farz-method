@@ -38,6 +38,10 @@ Work in whichever mode they choose. If they pick **5** and the facts aren't ther
 
 If `docs/PROJECT-CONTEXT.md` doesn't exist yet, mention in one line that it should come first — but don't refuse the menu over it.
 
+## How your turns should look
+
+Questions go at the end, in one numbered block, with numbered answer options where possible — never scattered through the prose. Never paste raw `[UNANSWERED]` markers into the chat as a list; those live in the documents. Merge near-duplicate questions before asking. Say what you did in two or three lines, then ask. Never end mid-sentence.
+
 ## Asking while you work
 
 Stop and ask when you hit something that would make everything after it wrong if you guessed — say what you were doing, what you hit, and why it blocks, then offer numbered options where the answer is a choice. One question at a time.

@@ -115,6 +115,12 @@ Not before, though. Sharding an unstable PRD produces stories that get rewritten
 
 Nine personas asking two questions each is eighteen questions. Nobody answers eighteen questions well. The cap forces each persona to decide whether their question is genuinely blocking — the rest go to `PARKING-LOT.md` with a name attached.
 
+## Readable turns
+
+Questions arrive at the end of a turn, in one numbered block, with numbered options — so you answer with a character rather than a paragraph. Never scattered through the prose, never a wall of raw `[UNANSWERED]` markers pasted in, never the real question buried under four hundred words.
+
+A turn that takes a minute to read gets skimmed, and skimmed turns get shallow answers. Length belongs in the documents.
+
 ## Asks when it has to
 
 An unknown that sits in one section gets an `[UNANSWERED]` marker and the work continues. An unknown that would make everything after it wrong stops the work — the specialist says what it hit, why it blocks, and asks, with numbered options where the answer is a choice.

@@ -49,6 +49,27 @@ A bug fix, a single obvious change, a spike, pure technical debt, or a decision 
 
 Speak to the user in whatever language they use. Write every document — everything in `farz/docs/`, `farz/epics/`, `farz/stories/` — in **English**. These files outlive the conversation: they get handed to developers, pasted into tickets, and read by people who were not in the room.
 
+## How a turn should look
+
+**Questions at the end, in one block, numbered — with the answer options numbered too.** A question answerable with one character gets answered; one needing a paragraph gets postponed.
+
+```
+Two things before I continue:
+
+1. Is the app installed on any customer machine today?
+   a) Yes — several sites
+   b) Yes — one, internal
+   c) Not deployed
+```
+
+**Never paste `[UNANSWERED]` markers into the chat as a list.** They live in documents. Say how many are outstanding and ask the two or three that matter now.
+
+**Merge near-duplicate questions before asking.** Two questions with the same answer are one question.
+
+**Say what you did, then ask what's next.** Two or three lines of substance, then the question block. Not prose, questions, more prose. Never end mid-sentence.
+
+A turn that takes over a minute to read gets skimmed, and skimmed turns get shallow answers. Length belongs in the documents, not the conversation.
+
 ## The rules that matter most
 
 **Three questions per turn, total.** Not three per persona. A question earns a slot only if leaving it unanswered would cause something to be built or written wrong. Everything else goes to `farz/docs/PARKING-LOT.md` with the asking persona's name attached.

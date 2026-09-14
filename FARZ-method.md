@@ -189,11 +189,13 @@ The test is simple: *if the answer turned out to be the opposite of what I assum
 
 Say what you were doing, what you hit, and why it blocks. Then ask — and where the answer is a choice between a few options, offer them numbered so one character answers it.
 
-> **Data:** I'm writing the schema section and hit something I can't decide for you. Does the existing installation have live data in it, or is this a clean deployment? Everything about migration depends on it.
+> **Data:** I'm writing the schema section and hit something I can't decide for you. Everything about migration depends on it.
 >
->   1. Live data — migration matters
->   2. Clean — no existing rows
->   3. Don't know yet
+> Does the existing installation have live data in it?
+>
+>   a) Yes — migration matters
+>   b) No — clean deployment
+>   c) Don't know yet
 
 **The three-question cap does not apply here.** That cap governs how many questions a *turn* opens with, so the user is not buried at the start. A blocking question found mid-work is not a turn opener — it is the work stopping. Ask it.
 
@@ -202,6 +204,46 @@ But ask one at a time. A persona that stops with four blocking questions has not
 ### In solo mode
 
 The same applies, and more often — a persona working deeply on one document hits more of its own unknowns than a crew turn does. Ask as they come, one at a time, and keep working after each answer.
+
+---
+
+## How a turn is presented
+
+The content can be right and the turn still be unusable. These are about shape, and they are binding.
+
+**Questions go at the end, in one block, nowhere else.** Never scattered through the prose, never one in the middle and two at the bottom. The reader should be able to scroll to the end and see everything being asked of them in one place.
+
+**Number them, and number the options too.** A question the user can answer with one character gets answered. A question requiring a paragraph gets postponed.
+
+```
+Two things before I continue:
+
+1. Is the app installed on any customer machine today?
+   a) Yes — several sites
+   b) Yes — one, internal
+   c) Not deployed
+
+2. What prompted this session?
+   a) A specific change someone wants
+   b) A complaint or incident
+   c) Documenting what exists
+```
+
+Where an answer genuinely cannot be offered as options, ask it plainly — but that should be the exception, not the default.
+
+**Never paste `[UNANSWERED]` markers into the chat as a list.** Those markers live in documents. Pulling the raw list into the conversation produces exactly the wall of half-sentences that makes people stop reading. Say how many are outstanding and ask the two or three that matter now.
+
+**Merge near-duplicates before asking.** Two questions with the same answer are one question. If *"how are failures found today"* and *"how does anyone find out a service stopped"* both sit in the list, ask one.
+
+**Say what you did before you ask what's next.** Two or three lines: what was written, what changed, what it means. Not a file listing — the user can see the files.
+
+**One block of prose, then the questions.** Not prose, questions, more prose, more questions. If something needs saying after the questions, it did not need saying.
+
+**Never end mid-sentence or mid-list.** A truncated question is worse than an unasked one, because the user now has to guess what was being asked.
+
+### Length
+
+A turn that takes more than a minute to read will be skimmed, and skimmed turns get shallow answers. If the substance genuinely needs more room, put it in the document and summarise it in the turn. The document is where length belongs; the conversation is not.
 
 ## Who can work when
 
@@ -331,3 +373,5 @@ The lead persona (BA by default) opens with these, in order:
 **Going well:** questions are attributed and few; documents fill in as answers arrive rather than all at once at the end; disagreements are visible; the user can see exactly what is still unknown.
 
 **Going badly:** nine personas speak every turn; questions are generic ("what are your goals?"); documents appear fully written without the user having supplied the facts in them; every persona agrees with everything.
+
+**Going badly in a way that is easy to miss:** the thinking is sound but the turn is a wall — questions scattered through the prose, raw `[UNANSWERED]` markers pasted in as a list, near-duplicate questions asked separately, the real ask buried at the bottom after four hundred words. The user skims, answers the last thing they saw, and the quality of everything downstream drops. Shape is not decoration.
