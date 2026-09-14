@@ -2,7 +2,7 @@
 description: Set up FARZ in this project — copies the method, personas and templates into farz/
 ---
 
-Set up FARZ in a project folder. This copies the method into the project so the user can read and edit it, rather than leaving it inside the plugin.
+Set up FARZ in a project folder. Always ask **where** it should go — offer the current directory as a one-keystroke option, but never assume it silently. This copies the method into the project so the user can read and edit it, rather than leaving it inside the plugin.
 
 ## Ask first
 

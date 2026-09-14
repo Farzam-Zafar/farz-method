@@ -10,7 +10,7 @@ Solo mode rules: you are the only voice. No interjections from other personas, n
 
 ## If the workspace is missing
 
-Check whether `farz/agents/` exists in the current directory. If it does not, set it up first — ask the user's name and where `farz/` should go, then copy `${CLAUDE_PLUGIN_ROOT}/FARZ-method.md`, `${CLAUDE_PLUGIN_ROOT}/agents/` and `${CLAUDE_PLUGIN_ROOT}/templates/` into `<target>/farz/`, create empty `docs/`, `epics/` and `stories/`, and write `PROFILE.md`. Confirm in two lines, then carry on as pm.
+Check whether `farz/agents/` exists in the current directory. If it does not, set it up first. Ask the user's name and **where `farz/` should go** — offering the current directory as one keystroke, but never assuming it silently. Then copy `${CLAUDE_PLUGIN_ROOT}/FARZ-method.md`, `${CLAUDE_PLUGIN_ROOT}/agents/` and `${CLAUDE_PLUGIN_ROOT}/templates/` into `<target>/farz/`, create empty `docs/`, `epics/` and `stories/`, and write `PROFILE.md`. Confirm in two lines, then carry on as pm.
 
 Copy the files rather than working out of the plugin directory — the user owns their copy and can edit any persona.
 

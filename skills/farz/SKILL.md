@@ -23,13 +23,17 @@ Each holds that specialist's domain expertise, what they ask about, what they re
 
 Before doing anything else, check whether `farz/agents/` exists in the current directory.
 
-**If it does not, this is a first run.** Ask the user their name and where `farz/` should go (offering the current directory), work out the project type from the repository rather than asking when you can tell, and then **copy** into `<target>/farz/`:
+**If it does not, this is a first run.** Ask the user their name and **where `farz/` should go** — offer the current directory as a one-keystroke option, but never assume it silently. The user may be running from a parent folder or a solution root, and a `farz/` folder in the wrong place is annoying to find and annoying to move. Work out the project type from the repository rather than asking when you can tell.
+
+Wait for the answers, then **copy** into `<chosen path>/farz/`:
 
 - `${CLAUDE_PLUGIN_ROOT}/FARZ-method.md`
 - `${CLAUDE_PLUGIN_ROOT}/agents/` — all nine persona files
 - `${CLAUDE_PLUGIN_ROOT}/templates/` — all ten document templates
 - empty `docs/`, `epics/`, `stories/`, each with a `.gitkeep`
 - a `PROFILE.md` holding the name and project type
+
+If the chosen path does not exist, say so and ask again rather than creating it — a typo should not produce a folder tree in the wrong place. When you confirm, give the full path so the user can find it.
 
 Copy the files rather than reading them from the plugin directory each time. The user owns their copy and can edit any persona or template without touching the installed plugin — that is the whole point of them being files.
 

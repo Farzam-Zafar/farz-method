@@ -14,22 +14,29 @@ Check whether `farz/agents/` exists in the current directory.
 
 ## Step 2 — First-run setup
 
-Ask these, one message, numbered so they can answer briefly:
+Ask these **before creating anything**. All three, in one message, numbered:
 
 ```
-Setting up FARZ in this project.
+Setting up FARZ.
 
   1. What should the crew call you?
-  2. Where should farz/ go?      (enter for <current directory>)
-  3. New project or existing?    (I can usually tell — I'll check the repo first)
+
+  2. Where should the farz/ folder go?
+     a) <current directory>
+     b) somewhere else — give me the path
+
+  3. New project or existing?
+     (I'll check the repo first — I can usually tell)
 ```
+
+**Question 2 is never skipped and never assumed.** Do not default to the current directory silently, even when it is obviously the right answer. The user may be running Claude Code from a parent folder, a solution root, or somewhere else entirely, and a `farz/` folder appearing in the wrong place is annoying to find and annoying to move. Offering the current directory as option (a) makes it one keystroke — that is enough convenience.
 
 For question 3, look at the directory before asking: if there is source code, a project file, or a git history, it is **brownfield** and you say so rather than asking. Only ask when it is genuinely unclear.
 
-Then create the workspace at the chosen path by copying from `${CLAUDE_PLUGIN_ROOT}`:
+Wait for the answers. Then create the workspace at the chosen path by copying from `${CLAUDE_PLUGIN_ROOT}`:
 
 ```
-<target>/farz/
+<chosen path>/farz/
     FARZ-method.md      copy from ${CLAUDE_PLUGIN_ROOT}/FARZ-method.md
     PROFILE.md          write it — name, project type, and the note below
     agents/             copy the whole folder from ${CLAUDE_PLUGIN_ROOT}/agents/
@@ -39,11 +46,13 @@ Then create the workspace at the chosen path by copying from `${CLAUDE_PLUGIN_RO
     stories/            create empty, with a .gitkeep
 ```
 
+If the chosen path does not exist, say so and ask again rather than creating it — a typo should not produce a folder tree in the wrong place.
+
 Copy the files rather than referencing them in place. The user owns their copy and can edit any persona or template without touching the installed plugin.
 
 `PROFILE.md` records the name, the project type, and one line saying that question zero is answered so no persona re-asks it.
 
-Then confirm in two or three lines what was created and where. Do not list every file.
+Then confirm in two or three lines what was created and **where** — give the full path, so the user can find it. Do not list every file.
 
 ## Step 3 — Ground the project
 
