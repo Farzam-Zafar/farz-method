@@ -2,42 +2,53 @@
 
 **F**acts · **A**rchitecture · **R**equirements · **Z**ero-assumptions
 
-Nine specialists turn an idea into requirements, a PRD, architecture, and test scenarios — either one at a time, or all in the room together.
+[![npm](https://img.shields.io/npm/v/farz-method?color=ff7a59)](https://www.npmjs.com/package/farz-method)
+[![License: MIT](https://img.shields.io/badge/license-MIT-c3a6ff)](LICENSE)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-7cc6fe)](#install)
 
-**[farzmethod.farzamzafaryab.com](https://farzmethod.farzamzafaryab.com)** — see the crew at work.
+**A planning crew for Claude Code.** Nine specialists — BA, PM, Architect, QA, Dev, UX, Data, IT and Platform — turn an idea into requirements, a PRD, architecture and test scenarios. They ask three questions at a time, read your code instead of asking you to describe it, and never invent facts about your project.
+
+<p align="center">
+  <a href="https://farzmethod.farzamzafaryab.com"><img src="assets/farz-office.gif" alt="The FARZ office: you sit at the top desk, nine specialists ask questions and send documents to farz/docs" width="720"></a>
+  <br>
+  <a href="https://farzmethod.farzamzafaryab.com"><b>farzmethod.farzamzafaryab.com</b></a> — see the crew at work
+</p>
 
 *Farz* (فرض) means duty — the work that has to be done before anything else. That's what this is: the thinking you owe a project before the first line of code.
 
+---
+
+## Why FARZ
+
+Ask an AI to plan a project and you usually get one of two things: a wall of eighteen questions, or a confident document full of things it made up. FARZ is built to avoid both.
+
+- **Three questions per turn, total.** Not three per specialist. A question earns a slot only if leaving it unanswered would cause something to be built wrong. Everything else goes to the parking lot.
+- **Zero assumptions.** Deployment status, who complained, how often something happens — if it isn't known, it's a question or an `[UNANSWERED]` marker, never a plausible guess that becomes fact three turns later.
+- **Reads before it asks.** On an existing project the BA reads your repository and writes `PROJECT-CONTEXT.md` from the code. Nobody asks you to describe your own codebase.
+- **Answers in one character.** Questions arrive at the end of a turn, numbered, with numbered options.
+- **Speaks your language, writes in English.** Talk to the crew in Urdu, Hindi, Arabic or anything else. The documents come out in English, because developers and tickets read them later.
+- **Knows when to stay out.** A bug fix or a single obvious change doesn't need a planning crew, and FARZ says so.
+
 ## Install
 
-> **New to Claude Code or Node.js?** Follow the step-by-step [installation guide](INSTALL.md) — prerequisites, Windows/macOS/Linux commands, and fixes for common errors.
-
-**As a Claude Code plugin** — recommended, gives you `/farz` and every persona as a slash command:
+**Claude Code plugin** — recommended. Gives you `/farz` and every specialist as a slash command. Inside Claude Code:
 
 ```
 /plugin marketplace add Farzam-Zafar/farz-method
 /plugin install farz@farz-method
 ```
 
-Restart Claude Code, then type `/farz`. On first run it asks your name and where to put `farz/`, then copies the method, the nine personas and the ten templates into your project — so you can read and edit them, rather than leaving them buried in the plugin folder.
+Restart Claude Code, then type `/farz`.
 
-Two commands, nothing else to install.
-
-**Or as files in your project**, if you would rather attach the method manually:
+**Or as files in your project** (needs Node.js):
 
 ```bash
 npx farz-method
 ```
 
-Asks three things — your name, whether the project is new or existing, and where to put `farz/` (enter accepts the current directory). Re-run with `--force` to overwrite.
+This copies the method, personas and templates into `farz/` so you can read and edit them. It does not add slash commands — install the plugin too if you want those.
 
-For scripted installs, pass all three and it won't prompt:
-
-```bash
-npx farz-method --name "Your Name" --project existing --dir ./my-project
-```
-
-Note that the **plugin** always installs to `~/.claude/plugins/` — that is how Claude Code works, and it is not a problem: the plugin is global, but the documents it writes land in whichever project you run `/farz` from.
+> **New to Claude Code or Node.js?** The [step-by-step installation guide](INSTALL.md) covers prerequisites, Windows/macOS/Linux commands, and fixes for common errors.
 
 ## Use
 
@@ -45,9 +56,9 @@ Note that the **plugin** always installs to `~/.claude/plugins/` — that is how
 /farz
 ```
 
-Or work with one specialist at a time: `/ba`, `/pm`, `/architect`, `/qa`, `/dev`, `/ux`, `/data`, `/it`, `/platform`. Plus `/who`, `/status`, and `/park`.
+Describe your idea. The Business Analyst leads, establishes whether the project is new or existing, asks up to three questions — and no document is written until you've answered them.
 
-Call a specialist with nothing else and you get a menu rather than an unwanted document:
+Or work with one specialist at a time: `/ba`, `/pm`, `/architect`, `/qa`, `/dev`, `/ux`, `/data`, `/it`, `/platform`. Call one with nothing else and you get a menu rather than an unwanted document:
 
 ```
 QA — how each requirement is proven, and the failures that stay quiet
@@ -61,87 +72,71 @@ QA — how each requirement is proven, and the failures that stay quiet
 
 Give it a task directly — `/qa the config screen needs test scenarios` — and it skips the menu.
 
-Describe your idea. The Business Analyst leads, asks up to three questions, and no document is written until you've answered them.
+Plus `/who` (who owns what), `/status` (who has moved, who is blocked, what is unanswered) and `/park <question>` (park a question instead of answering it now).
 
 ## The nine specialists
 
-Each lives in its own file — their domain expertise, what they ask about, what they refuse to do, and how brownfield changes their work.
+Each lives in its own file in `agents/` — their domain expertise, what they ask about, what they refuse to do, and how an existing codebase changes their work.
 
-| Command | Role | Owns |
-|---|---|---|
-| `/ba` | Business Analyst | `GRD.md` |
-| `/pm` | Product Manager | `PRD.md`, `PROGRESS.md` |
-| `/architect` | Architect | `ARCHITECTURE.md` |
-| `/qa` | QA | `TEST-SCENARIOS.md` |
-| `/dev` | Developer | contributes |
-| `/ux` | UX | UX notes in PRD |
-| `/data` | Schema & SQL | schema sections |
-| `/it` | Infrastructure & Ops | deployment sections |
-| `/platform` | Windows services, servers, desktop | platform sections |
+| Command | Role | Focus | Owns |
+|---|---|---|---|
+| `/ba` | Business Analyst | The problem and the evidence | `GRD.md` |
+| `/pm` | Product Manager | Scope, sequencing, epics and stories | `PRD.md`, `PROGRESS.md` |
+| `/architect` | Architect | Structure, boundaries, what is expensive to change later | `ARCHITECTURE.md` |
+| `/qa` | QA | How each requirement is proven | `TEST-SCENARIOS.md` |
+| `/dev` | Developer | Buildability and true cost against the real code | contributes |
+| `/ux` | UX | What the user sees, and what they will misunderstand | UX notes in PRD |
+| `/data` | Schema & SQL | What is stored, in what shape, and migration | schema sections |
+| `/it` | Infrastructure & Ops | Deployment, environments, CORS, secrets | deployment sections |
+| `/platform` | Platform | Windows services, servers, desktop behaviour | platform sections |
 
-## Grounds itself before it asks
+## How a session runs
 
-One document comes before all the others, on either path.
+1. **Question zero.** Greenfield (nothing exists yet) or brownfield (code, data, users or deployments already exist)? Greenfield risk is building the wrong thing; brownfield risk is breaking something that works. Every later question depends on the answer.
+2. **Project context.** On an existing project, read from the code: what the software is, how it's built, what state it keeps, what looks fragile. On a new one: what is already decided, what is genuinely open, and which choices will still be shaping it in three years. The last section is always *what could not be determined* — those become the first real questions.
+3. **Three questions at a time,** until the blocking unknowns are gone. An unknown that would make everything after it wrong stops the work and gets asked; one that sits in a single section gets an `[UNANSWERED]` marker and work continues.
+4. **The documents** — GRD, PRD, architecture, test scenarios, decisions — each from a template, so two sessions produce the same shape.
+5. **Epics and stories,** only once the PRD and architecture are stable. Every story carries acceptance criteria written as observable behaviour, and the specific check that would fail if it broke. Sharding an unstable PRD produces stories that get rewritten, and rewritten stories are worse than none.
 
-**Existing project?** The Business Analyst reads your repository and writes `PROJECT-CONTEXT.md` from the code — what the software is, how it is built, what state it keeps, what looks fragile. Nobody asks you to describe your own codebase.
+### Two modes
 
-**New project?** The same document, built differently: what is already decided and not up for debate, what is genuinely open, what it has to talk to, and which choices will still be shaping this in three years. A new project is rarely as open as it feels.
+- **Farz** — everyone present. One leads; others speak only when a question will cause rework if it isn't asked now.
+- **Solo** — one specialist, deep work on their document, no interjections.
 
-Either way the last section is *what could not be determined* — and that becomes the first real questions.
+## What you get
 
-## Question zero
-
-Before anything else, the crew establishes whether this is **greenfield** (nothing exists yet) or **brownfield** (code, data, users, or deployments already exist). It isn't one of the three questions — it comes first, because every persona's questions depend on the answer.
-
-Greenfield risk: building the wrong thing. Brownfield risk: breaking something that works. If brownfield, two more facts are established before any document is written — is it deployed anywhere real, and what must not break.
+```
+farz/
+  FARZ-method.md       the protocol
+  PROFILE.md           your name and project type
+  agents/              the nine specialists, one file each
+  templates/           ten document templates
+  docs/
+    PROJECT-CONTEXT.md
+    GRD.md
+    PRD.md
+    ARCHITECTURE.md
+    TEST-SCENARIOS.md
+    DECISIONS.md
+    PARKING-LOT.md     questions that can wait, with who asked
+    PROGRESS.md
+  epics/               one file per epic
+  stories/             one file per story
+```
 
 ## When not to use it
 
 A bug fix, a single obvious change, a spike, pure technical debt, or a decision already made that just needs executing. Planning has a cost and these do not repay it. FARZ earns its cost when the problem is not fully understood, when several specialisms have a stake, or when getting it wrong is expensive to undo.
 
-Each persona also says when *it* should not be called — the BA does not belong on a bug fix, the Architect does not belong on a change that fits existing structure.
-
-## Documents, then work
-
-The crew writes into `farz/docs/` — project context, GRD, PRD, architecture, test scenarios, decisions, parking lot, progress.
-
-Every document has a template, so two sessions produce the same shape. Once the PRD and architecture are stable, PM breaks them into `farz/epics/` and `farz/stories/` — one file each, every story carrying acceptance criteria written as observable behaviour and the specific check that would fail if it were broken.
-
-Not before, though. Sharding an unstable PRD produces stories that get rewritten, and rewritten stories are worse than none.
-
-## Two modes
-
-**Farz** — everyone present. One leads; others speak only when a question will cause rework if it isn't asked now. Hard cap: three questions per turn, total.
-
-**Solo** — one persona, deep work on their document, no interjections.
-
-## Why the question cap
-
-Nine personas asking two questions each is eighteen questions. Nobody answers eighteen questions well. The cap forces each persona to decide whether their question is genuinely blocking — the rest go to `PARKING-LOT.md` with a name attached.
-
-## Readable turns
-
-Questions arrive at the end of a turn, in one numbered block, with numbered options — so you answer with a character rather than a paragraph. Never scattered through the prose, never a wall of raw `[UNANSWERED]` markers pasted in, never the real question buried under four hundred words.
-
-A turn that takes a minute to read gets skimmed, and skimmed turns get shallow answers. Length belongs in the documents.
-
-## Asks when it has to
-
-An unknown that sits in one section gets an `[UNANSWERED]` marker and the work continues. An unknown that would make everything after it wrong stops the work — the specialist says what it hit, why it blocks, and asks, with numbered options where the answer is a choice.
-
-The three-question cap governs how a turn opens, so you are not buried at the start. It does not stop a specialist asking when the work itself hits a wall.
-
-## Speaks your language, writes in English
-
-Talk to the crew in whatever language you like. The documents come out in English, because they outlive the conversation — handed to developers, pasted into tickets, read by people who were not in the room.
-
-## Zero assumptions
-
-The Z is the rule that matters most. No persona invents facts about your world. Deployment status, who complained, how often something happens — if it isn't known, it's a question or an `[UNANSWERED]` marker, never a plausible guess quietly written into a document that becomes fact three turns later.
+Each specialist also says when *it* should not be called — the BA does not belong on a bug fix, the Architect does not belong on a change that fits existing structure.
 
 ## Customise
 
-It's markdown, not code. `FARZ-method.md` holds the protocol; each file in `agents/` holds one specialist. Edit either — installed as a plugin they live under `~/.claude/plugins/`, or run `npx farz-method` to get a copy in your project you can change freely.
+It's markdown, not code. `FARZ-method.md` holds the protocol; each file in `agents/` holds one specialist. Edit either. Installed as a plugin, FARZ copies them into your project's `farz/` folder on first run, so your edits stay with your project.
+
+## Contributing
+
+Found a specialist asking the wrong question, or a document missing a section? [Open an issue](https://github.com/Farzam-Zafar/farz-method/issues) with what you ran and what you expected. Pull requests that change a persona should say which situation it handled badly before.
 
 ## License
 
