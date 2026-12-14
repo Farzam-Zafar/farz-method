@@ -6,10 +6,10 @@ There are two ways to install FARZ:
 
 | | **A. Claude Code plugin** (recommended) | **B. Project files with `npx`** |
 |---|---|---|
-| What you get | `/farz`, `/ba`, `/pm` … all slash commands, plus the files | The method, personas and templates copied into your project |
+| What you get | `/farz`, `/ba`, `/pm` … all slash commands; the files are copied on first `/farz` | The method, personas and templates in `farz/`, plus the slash commands in `.claude/commands/` |
 | Needs Node.js | No | Yes |
-| Slash commands | Yes | No (see [note](#a-note-on-the-npx-route)) |
-| Best for | Using FARZ day to day | Reading or editing the method, or using it without the plugin system |
+| Updates | Through `/plugin` in Claude Code | Re-run `npx farz@latest --force` |
+| Best for | Using FARZ across all your projects | One project, or teams that want the method checked into the repo |
 
 You can use both. Most people only need **A**.
 
@@ -126,7 +126,7 @@ cd my-project
 **Step 2.** Run:
 
 ```
-npx farz-method
+npx farz
 ```
 
 If npm asks `Ok to proceed? (y)`, type `y`.
@@ -150,23 +150,25 @@ farz/
   docs/             where the documents get written
   epics/            filled once the PRD is stable
   stories/          filled once each epic is agreed
+
+Slash commands -> …/.claude/commands
 ```
 
-**Step 5.** Open Claude Code in the same folder (`claude`), attach `farz/FARZ-method.md`, and describe your idea.
+**Step 5.** Open Claude Code in the same folder (`claude`), type `/farz` and describe your idea.
 
 ### Scripted install
 
 Pass all three answers and it will not prompt:
 
 ```
-npx farz-method --name "Your Name" --project existing --dir ./my-project
+npx farz --name "Your Name" --project existing --dir ./my-project
 ```
 
 Add `--force` to overwrite an existing `farz/` folder.
 
-### A note on the npx route
+### Slash commands from npx
 
-`npx farz-method` copies the method, personas and templates. It does **not** set up slash commands, so `/farz`, `/ba` and the others will not appear in Claude Code from this route alone. For the commands, also do **Option A** — it will find your existing `farz/` folder and use it rather than setting up again.
+`npx farz` also writes the slash commands into `.claude/commands/` in the same folder, so `/farz`, `/ba` and the rest work when you open Claude Code there. If you already have a command file with the same name, it is kept — re-run with `--force` to replace it. You do not need the plugin as well; if you install both, the commands appear twice in the `/` menu.
 
 ---
 
@@ -174,7 +176,7 @@ Add `--force` to overwrite an existing `farz/` folder.
 
 - A `farz/` folder exists in your project, with `agents/` (9 files) and `templates/` (10 files) inside.
 - `farz/PROFILE.md` shows your name and project type.
-- With the plugin installed, typing `/` in Claude Code lists `farz`, `ba`, `pm`, `architect`, `qa`, `dev`, `ux`, `data`, `it`, `platform`, `who`, `status` and `park`.
+- Typing `/` in Claude Code lists `farz`, `ba`, `pm`, `architect`, `qa`, `dev`, `ux`, `data`, `it`, `platform`, `switch`, `who`, `status` and `park`.
 
 ---
 
@@ -188,7 +190,7 @@ Add `--force` to overwrite an existing `farz/` folder.
 | `'irm' is not recognized` | You ran the PowerShell command in CMD | Use the CMD command instead |
 | `That folder does not exist` | The path you gave for `farz/` is wrong | Create the folder first, or press Enter to use the current one |
 | `farz/ already exists … Re-run with --force` | FARZ is already installed here | Nothing to do — or re-run with `--force` to overwrite. **This replaces your edited personas and templates.** |
-| `/farz` does nothing / is not listed | Plugin not installed, or Claude Code not restarted | Do Option A, then `/exit` and start `claude` again |
+| `/farz` does nothing / is not listed | Plugin not installed, Claude Code not restarted, or (npx) Claude Code opened in a different folder | Plugin: `/exit` and start `claude` again. npx: start `claude` in the folder that contains `farz/` and `.claude/` |
 | `npm notice New major version of npm available` | Information only | Safe to ignore |
 
 Still stuck? [Open an issue](https://github.com/Farzam-Zafar/farz-method/issues) with your operating system, the command you ran, and the full error text.
@@ -198,9 +200,9 @@ Still stuck? [Open an issue](https://github.com/Farzam-Zafar/farz-method/issues)
 ## Updating
 
 - **Plugin:** run `/plugin` in Claude Code and update `farz` from the menu.
-- **npx:** run `npx farz-method@latest --force` in your project. This overwrites `farz/FARZ-method.md`, `PROFILE.md`, `agents/` and `templates/` — back up anything you have edited first. Your documents in `docs/`, `epics/` and `stories/` are not touched.
+- **npx:** run `npx farz@latest --force` in your project. This overwrites `farz/FARZ-method.md`, `PROFILE.md`, `agents/`, `templates/` and the FARZ files in `.claude/commands/` — back up anything you have edited first. Your documents in `docs/`, `epics/` and `stories/` are not touched.
 
 ## Uninstalling
 
 - **Plugin:** run `/plugin` in Claude Code and remove `farz`.
-- **Project files:** delete the `farz/` folder. Keep `farz/docs/`, `farz/epics/` and `farz/stories/` first if you want the documents.
+- **Project files:** delete the `farz/` folder and the FARZ command files in `.claude/commands/`. Keep `farz/docs/`, `farz/epics/` and `farz/stories/` first if you want the documents.

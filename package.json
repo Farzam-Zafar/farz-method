@@ -1,9 +1,9 @@
 {
-  "name": "farz-method",
-  "version": "2.7.0",
+  "name": "farz",
+  "version": "2.8.0",
   "description": "FARZ — Facts, Architecture, Requirements, Zero-assumptions. Nine specialists turn an idea into requirements, a PRD, architecture, epics and stories.",
   "bin": {
-    "farz-method": "bin/install.js"
+    "farz": "bin/install.js"
   },
   "files": [
     "bin/",
@@ -27,5 +27,12 @@
     "type": "git",
     "url": "git+https://github.com/Farzam-Zafar/farz-method.git"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://farzmethod.farzamzafaryab.com",
+  "bugs": {
+    "url": "https://github.com/Farzam-Zafar/farz-method/issues"
+  },
+  "engines": {
+    "node": ">=16.7"
+  }
 }

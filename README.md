@@ -2,14 +2,14 @@
 
 **F**acts · **A**rchitecture · **R**equirements · **Z**ero-assumptions
 
-[![npm](https://img.shields.io/npm/v/farz-method?color=ff7a59)](https://www.npmjs.com/package/farz-method)
-[![License: MIT](https://img.shields.io/badge/license-MIT-c3a6ff)](LICENSE)
+[![npm](https://img.shields.io/npm/v/farz?color=ff7a59)](https://www.npmjs.com/package/farz)
+[![License: MIT](https://img.shields.io/badge/license-MIT-c3a6ff)](https://github.com/Farzam-Zafar/farz-method/blob/main/LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-7cc6fe)](#install)
 
 **A planning crew for Claude Code.** Nine specialists — BA, PM, Architect, QA, Dev, UX, Data, IT and Platform — turn an idea into requirements, a PRD, architecture and test scenarios. They ask three questions at a time, read your code instead of asking you to describe it, and never invent facts about your project.
 
 <p align="center">
-  <a href="https://farzmethod.farzamzafaryab.com"><img src="assets/farz-office.gif" alt="The FARZ office: you sit at the top desk, nine specialists ask questions and send documents to farz/docs" width="720"></a>
+  <a href="https://farzmethod.farzamzafaryab.com"><img src="https://raw.githubusercontent.com/Farzam-Zafar/farz-method/main/assets/farz-office.gif" alt="The FARZ office: you sit at the top desk, nine specialists ask questions and send documents to farz/docs" width="720"></a>
   <br>
   <a href="https://farzmethod.farzamzafaryab.com"><b>farzmethod.farzamzafaryab.com</b></a> — see the crew at work
 </p>
@@ -43,12 +43,12 @@ Restart Claude Code, then type `/farz`.
 **Or as files in your project** (needs Node.js):
 
 ```bash
-npx farz-method
+npx farz
 ```
 
-This copies the method, personas and templates into `farz/` so you can read and edit them. It does not add slash commands — install the plugin too if you want those.
+This copies the method, personas and templates into `farz/` so you can read and edit them, and adds the slash commands to your project's `.claude/commands/`.
 
-> **New to Claude Code or Node.js?** The [step-by-step installation guide](INSTALL.md) covers prerequisites, Windows/macOS/Linux commands, and fixes for common errors.
+> **New to Claude Code or Node.js?** The [step-by-step installation guide](https://github.com/Farzam-Zafar/farz-method/blob/main/INSTALL.md) covers prerequisites, Windows/macOS/Linux commands, and fixes for common errors.
 
 ## Use
 

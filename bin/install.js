@@ -56,6 +56,20 @@ const ask = (q) =>
   fs.cpSync(path.join(root, "agents"), path.join(dir, "agents"), { recursive: true });
   fs.cpSync(path.join(root, "templates"), path.join(dir, "templates"), { recursive: true });
 
+  // Slash commands for Claude Code, so /farz, /ba … work without the plugin.
+  const cmdSrc = path.join(root, "commands");
+  const cmdDest = path.join(base, ".claude", "commands");
+  fs.mkdirSync(cmdDest, { recursive: true });
+  const skipped = [];
+  for (const f of fs.readdirSync(cmdSrc)) {
+    if (!f.endsWith(".md") || f === "init.md") continue;
+    const out = path.join(cmdDest, f);
+    // Keep a user's own command of the same name; refresh files FARZ wrote before.
+    if (fs.existsSync(out) && !process.argv.includes("--force") && !/FARZ|farz\//.test(fs.readFileSync(out, "utf8"))) { skipped.push(f); continue; }
+    const text = fs.readFileSync(path.join(cmdSrc, f), "utf8").split("${CLAUDE_PLUGIN_ROOT}").join("farz");
+    fs.writeFileSync(out, text);
+  }
+
   fs.writeFileSync(
     path.join(dir, "PROFILE.md"),
     `# Profile
@@ -84,11 +98,14 @@ ${answered && existing
     epics/            filled once the PRD is stable
     stories/          filled once each epic is agreed
 
+  Slash commands -> ${cmdDest}${skipped.length ? `
+    kept your existing ${skipped.join(", ")} (re-run with --force to replace)` : ""}
+
   Next:
     1. Open Claude Code in ${base}
-    2. Attach farz/FARZ-method.md
-    3. Type /farz${answered && existing ? " — the BA will read your codebase first" : " and describe your idea"}
+    2. Type /farz${answered && existing ? " — the BA will read your codebase first" : " and describe your idea"}
 
   Personas: /ba /pm /architect /qa /dev /ux /data /it /platform
+  Also:     /switch /who /status /park
 `);
 })();

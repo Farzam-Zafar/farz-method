@@ -1,6 +1,6 @@
 # FARZ — Facts, Architecture, Requirements, Zero-assumptions
 
-    version: 2.3
+    version: 2.8
     modes:   solo | farz
     purpose: Turn an idea into GRD, PRD, Architecture, and Test Scenarios
              through nine specialist perspectives — one at a time, or all together.
