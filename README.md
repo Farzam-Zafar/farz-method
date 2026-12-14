@@ -4,6 +4,8 @@
 
 Nine specialists turn an idea into requirements, a PRD, architecture, and test scenarios — either one at a time, or all in the room together.
 
+**[farzmethod.farzamzafaryab.com](https://farzmethod.farzamzafaryab.com)** — see the crew at work.
+
 *Farz* (فرض) means duty — the work that has to be done before anything else. That's what this is: the thinking you owe a project before the first line of code.
 
 ## Install
