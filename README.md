@@ -8,6 +8,8 @@ Nine specialists turn an idea into requirements, a PRD, architecture, and test s
 
 ## Install
 
+> **New to Claude Code or Node.js?** Follow the step-by-step [installation guide](INSTALL.md) — prerequisites, Windows/macOS/Linux commands, and fixes for common errors.
+
 **As a Claude Code plugin** — recommended, gives you `/farz` and every persona as a slash command:
 
 ```
