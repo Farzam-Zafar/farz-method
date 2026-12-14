@@ -2,7 +2,7 @@
 
 **F**acts · **A**rchitecture · **R**equirements · **Z**ero-assumptions
 
-[![npm](https://img.shields.io/npm/v/farz?color=ff7a59)](https://www.npmjs.com/package/farz)
+[![npm](https://img.shields.io/npm/v/farzcrew?color=ff7a59)](https://www.npmjs.com/package/farzcrew)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c3a6ff)](https://github.com/Farzam-Zafar/farz-method/blob/main/LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-7cc6fe)](#install)
 
@@ -43,7 +43,7 @@ Restart Claude Code, then type `/farz`.
 **Or as files in your project** (needs Node.js):
 
 ```bash
-npx farz
+npx farzcrew
 ```
 
 This copies the method, personas and templates into `farz/` so you can read and edit them, and adds the slash commands to your project's `.claude/commands/`.

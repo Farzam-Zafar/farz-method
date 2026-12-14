@@ -8,7 +8,7 @@ There are two ways to install FARZ:
 |---|---|---|
 | What you get | `/farz`, `/ba`, `/pm` … all slash commands; the files are copied on first `/farz` | The method, personas and templates in `farz/`, plus the slash commands in `.claude/commands/` |
 | Needs Node.js | No | Yes |
-| Updates | Through `/plugin` in Claude Code | Re-run `npx farz@latest --force` |
+| Updates | Through `/plugin` in Claude Code | Re-run `npx farzcrew@latest --force` |
 | Best for | Using FARZ across all your projects | One project, or teams that want the method checked into the repo |
 
 You can use both. Most people only need **A**.
@@ -126,7 +126,7 @@ cd my-project
 **Step 2.** Run:
 
 ```
-npx farz
+npx farzcrew
 ```
 
 If npm asks `Ok to proceed? (y)`, type `y`.
@@ -161,14 +161,14 @@ Slash commands -> …/.claude/commands
 Pass all three answers and it will not prompt:
 
 ```
-npx farz --name "Your Name" --project existing --dir ./my-project
+npx farzcrew --name "Your Name" --project existing --dir ./my-project
 ```
 
 Add `--force` to overwrite an existing `farz/` folder.
 
 ### Slash commands from npx
 
-`npx farz` also writes the slash commands into `.claude/commands/` in the same folder, so `/farz`, `/ba` and the rest work when you open Claude Code there. If you already have a command file with the same name, it is kept — re-run with `--force` to replace it. You do not need the plugin as well; if you install both, the commands appear twice in the `/` menu.
+`npx farzcrew` also writes the slash commands into `.claude/commands/` in the same folder, so `/farz`, `/ba` and the rest work when you open Claude Code there. If you already have a command file with the same name, it is kept — re-run with `--force` to replace it. You do not need the plugin as well; if you install both, the commands appear twice in the `/` menu.
 
 ---
 
@@ -200,7 +200,7 @@ Still stuck? [Open an issue](https://github.com/Farzam-Zafar/farz-method/issues)
 ## Updating
 
 - **Plugin:** run `/plugin` in Claude Code and update `farz` from the menu.
-- **npx:** run `npx farz@latest --force` in your project. This overwrites `farz/FARZ-method.md`, `PROFILE.md`, `agents/`, `templates/` and the FARZ files in `.claude/commands/` — back up anything you have edited first. Your documents in `docs/`, `epics/` and `stories/` are not touched.
+- **npx:** run `npx farzcrew@latest --force` in your project. This overwrites `farz/FARZ-method.md`, `PROFILE.md`, `agents/`, `templates/` and the FARZ files in `.claude/commands/` — back up anything you have edited first. Your documents in `docs/`, `epics/` and `stories/` are not touched.
 
 ## Uninstalling
 

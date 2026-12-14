@@ -1,9 +1,9 @@
 {
-  "name": "farz",
+  "name": "farzcrew",
   "version": "2.8.0",
   "description": "FARZ — Facts, Architecture, Requirements, Zero-assumptions. Nine specialists turn an idea into requirements, a PRD, architecture, epics and stories.",
   "bin": {
-    "farz": "bin/install.js"
+    "farzcrew": "bin/install.js"
   },
   "files": [
     "bin/",
